@@ -1,0 +1,11 @@
+finding_unified,sex,total_cases,avg_age
+covid-19,M,409,51.29
+covid-19,F,175,55.54
+no finding,M,12,45.5
+no finding,F,10,58.0
+other finding,M,61,40.0
+other finding,F,23,40.0
+other pneumonia,M,144,47.68
+other pneumonia,F,98,49.39
+tuberculosis,M,13,46.92
+tuberculosis,F,5,30.2

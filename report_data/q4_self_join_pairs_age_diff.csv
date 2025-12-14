@@ -1,0 +1,11 @@
+patient1_id,patient1_age,patient2_id,patient2_age,finding_unified,sex,age_difference
+326b,94,471,20,covid-19,M,74
+314,21,326b,94,covid-19,M,73
+217,22,326b,94,covid-19,M,72
+133,25,326b,94,covid-19,M,69
+326b,94,354,25,covid-19,M,69
+326b,94,476,25,covid-19,M,69
+324b,93,358,25,covid-19,F,68
+324b,93,69,25,covid-19,F,68
+200,88,471,20,covid-19,M,68
+210,27,326b,94,covid-19,M,67

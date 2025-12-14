@@ -1,0 +1,637 @@
+
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"/>
+<title>Отчёт по предобработке и анализу COVID-19 metadata</title>
+<style>
+body { font-family: Arial, sans-serif; margin: 24px; }
+h1, h2, h3 { margin: 0.2em 0; }
+.kpi { margin: 8px 0 16px 0; }
+table { border-collapse: collapse; margin: 10px 0; }
+th, td { border: 1px solid #ccc; padding: 6px 8px; font-size: 14px; }
+th { background: #f2f2f2; }
+img { max-width: 100%; height: auto; border: 1px solid #ddd; }
+.note { color: #555; font-size: 13px; }
+pre { background: #f9f9f9; padding: 10px; border: 1px solid #eee; overflow-x: auto; }
+</style></head>
+<body>
+<h1>Отчёт по предобработке и базовому анализу</h1>
+<div class="note">Сгенерировано: 2025-11-30 21:24</div>
+
+<h2>Лог обработки</h2>
+<div>Данные успешно загружены!<br/>
+Исходный размер датасета: 950 строк, 30 колонок<br/>
+Удалена колонка '_c29'<br/>
+Удалено дубликатов: 0 строк<br/>
+Стандартизированы диагнозы<br/>
+Стандартизированы результаты ПЦР-тестов<br/>
+Стандартизированы данные о выживаемости<br/>
+Обработаны даты<br/>
+Обработаны возрасты<br/>
+Обработаны данные о поле<br/>
+Очищено поле location: строковые 'NULL' и пустые строки заменены на NULL, значения обрезаны по краям<br/>
+— Найдено строковых 'NULL' в raw: 0, пустых/NULL: 56<br/>
+— После очистки: строковых 'NULL'=0, пустые строки=0<br/>
+Финальное количество строк: 950<br/>
+<br/>
+Схема DataFrame:<br/>
+root
+ |-- patientid: string (nullable = true)
+ |-- offset: integer (nullable = true)
+ |-- sex: string (nullable = false)
+ |-- age: integer (nullable = true)
+ |-- finding: string (nullable = true)
+ |-- RT_PCR_positive: string (nullable = false)
+ |-- survival: string (nullable = false)
+ |-- intubated: string (nullable = true)
+ |-- intubation_present: string (nullable = true)
+ |-- went_icu: string (nullable = true)
+ |-- in_icu: string (nullable = true)
+ |-- needed_supplemental_O2: string (nullable = true)
+ |-- extubated: string (nullable = true)
+ |-- temperature: double (nullable = true)
+ |-- pO2_saturation: double (nullable = true)
+ |-- leukocyte_count: double (nullable = true)
+ |-- neutrophil_count: double (nullable = true)
+ |-- lymphocyte_count: double (nullable = true)
+ |-- view: string (nullable = true)
+ |-- modality: string (nullable = true)
+ |-- date: string (nullable = true)
+ |-- location: string (nullable = true)
+ |-- folder: string (nullable = true)
+ |-- filename: string (nullable = true)
+ |-- doi: string (nullable = true)
+ |-- url: string (nullable = true)
+ |-- license: string (nullable = true)
+ |-- clinical_notes: string (nullable = true)
+ |-- other_notes: string (nullable = true)
+ |-- finding_unified: string (nullable = false)
+ |-- date_parsed: date (nullable = true)
+ |-- year: integer (nullable = true)
+ |-- month: integer (nullable = true)
+ |-- day: integer (nullable = true)
+ |-- is_covid: integer (nullable = false)
+ |-- age_numeric: integer (nullable = false)
+ |-- age_group: string (nullable = false)
+ |-- local_image_path: string (nullable = true)
+</div>
+
+<h3>Схема DataFrame</h3>
+<pre>root
+ |-- patientid: string (nullable = true)
+ |-- offset: integer (nullable = true)
+ |-- sex: string (nullable = false)
+ |-- age: integer (nullable = true)
+ |-- finding: string (nullable = true)
+ |-- RT_PCR_positive: string (nullable = false)
+ |-- survival: string (nullable = false)
+ |-- intubated: string (nullable = true)
+ |-- intubation_present: string (nullable = true)
+ |-- went_icu: string (nullable = true)
+ |-- in_icu: string (nullable = true)
+ |-- needed_supplemental_O2: string (nullable = true)
+ |-- extubated: string (nullable = true)
+ |-- temperature: double (nullable = true)
+ |-- pO2_saturation: double (nullable = true)
+ |-- leukocyte_count: double (nullable = true)
+ |-- neutrophil_count: double (nullable = true)
+ |-- lymphocyte_count: double (nullable = true)
+ |-- view: string (nullable = true)
+ |-- modality: string (nullable = true)
+ |-- date: string (nullable = true)
+ |-- location: string (nullable = true)
+ |-- folder: string (nullable = true)
+ |-- filename: string (nullable = true)
+ |-- doi: string (nullable = true)
+ |-- url: string (nullable = true)
+ |-- license: string (nullable = true)
+ |-- clinical_notes: string (nullable = true)
+ |-- other_notes: string (nullable = true)
+ |-- finding_unified: string (nullable = false)
+ |-- date_parsed: date (nullable = true)
+ |-- year: integer (nullable = true)
+ |-- month: integer (nullable = true)
+ |-- day: integer (nullable = true)
+ |-- is_covid: integer (nullable = false)
+ |-- age_numeric: integer (nullable = false)
+ |-- age_group: string (nullable = false)
+ |-- local_image_path: string (nullable = true)
+</pre>
+
+<h2>Распределение пропущенных значений (процент):</h2>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Missing Count</th>
+      <th>Missing Percentage</th>
+    </tr>
+    <tr>
+      <th>Column</th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>leukocyte_count</th>
+      <td>934</td>
+      <td>98.32%</td>
+    </tr>
+    <tr>
+      <th>neutrophil_count</th>
+      <td>922</td>
+      <td>97.05%</td>
+    </tr>
+    <tr>
+      <th>extubated</th>
+      <td>913</td>
+      <td>96.11%</td>
+    </tr>
+    <tr>
+      <th>lymphocyte_count</th>
+      <td>910</td>
+      <td>95.79%</td>
+    </tr>
+    <tr>
+      <th>temperature</th>
+      <td>872</td>
+      <td>91.79%</td>
+    </tr>
+    <tr>
+      <th>needed_supplemental_O2</th>
+      <td>860</td>
+      <td>90.53%</td>
+    </tr>
+    <tr>
+      <th>pO2_saturation</th>
+      <td>831</td>
+      <td>87.47%</td>
+    </tr>
+    <tr>
+      <th>intubated</th>
+      <td>702</td>
+      <td>73.89%</td>
+    </tr>
+    <tr>
+      <th>intubation_present</th>
+      <td>700</td>
+      <td>73.68%</td>
+    </tr>
+    <tr>
+      <th>in_icu</th>
+      <td>615</td>
+      <td>64.74%</td>
+    </tr>
+    <tr>
+      <th>doi</th>
+      <td>568</td>
+      <td>59.79%</td>
+    </tr>
+    <tr>
+      <th>went_icu</th>
+      <td>553</td>
+      <td>58.21%</td>
+    </tr>
+    <tr>
+      <th>other_notes</th>
+      <td>510</td>
+      <td>53.68%</td>
+    </tr>
+    <tr>
+      <th>year</th>
+      <td>299</td>
+      <td>31.47%</td>
+    </tr>
+    <tr>
+      <th>day</th>
+      <td>299</td>
+      <td>31.47%</td>
+    </tr>
+    <tr>
+      <th>date_parsed</th>
+      <td>299</td>
+      <td>31.47%</td>
+    </tr>
+    <tr>
+      <th>month</th>
+      <td>299</td>
+      <td>31.47%</td>
+    </tr>
+    <tr>
+      <th>date</th>
+      <td>289</td>
+      <td>30.42%</td>
+    </tr>
+    <tr>
+      <th>offset</th>
+      <td>253</td>
+      <td>26.63%</td>
+    </tr>
+    <tr>
+      <th>license</th>
+      <td>246</td>
+      <td>25.89%</td>
+    </tr>
+    <tr>
+      <th>age</th>
+      <td>237</td>
+      <td>24.95%</td>
+    </tr>
+    <tr>
+      <th>clinical_notes</th>
+      <td>182</td>
+      <td>19.16%</td>
+    </tr>
+    <tr>
+      <th>location</th>
+      <td>56</td>
+      <td>5.89%</td>
+    </tr>
+    <tr>
+      <th>is_covid</th>
+      <td>0</td>
+      <td>0.00%</td>
+    </tr>
+    <tr>
+      <th>age_numeric</th>
+      <td>0</td>
+      <td>0.00%</td>
+    </tr>
+    <tr>
+      <th>finding_unified</th>
+      <td>0</td>
+      <td>0.00%</td>
+    </tr>
+    <tr>
+      <th>age_group</th>
+      <td>0</td>
+      <td>0.00%</td>
+    </tr>
+    <tr>
+      <th>patientid</th>
+      <td>0</td>
+      <td>0.00%</td>
+    </tr>
+    <tr>
+      <th>modality</th>
+      <td>0</td>
+      <td>0.00%</td>
+    </tr>
+    <tr>
+      <th>url</th>
+      <td>0</td>
+      <td>0.00%</td>
+    </tr>
+    <tr>
+      <th>filename</th>
+      <td>0</td>
+      <td>0.00%</td>
+    </tr>
+    <tr>
+      <th>folder</th>
+      <td>0</td>
+      <td>0.00%</td>
+    </tr>
+    <tr>
+      <th>view</th>
+      <td>0</td>
+      <td>0.00%</td>
+    </tr>
+    <tr>
+      <th>survival</th>
+      <td>0</td>
+      <td>0.00%</td>
+    </tr>
+    <tr>
+      <th>RT_PCR_positive</th>
+      <td>0</td>
+      <td>0.00%</td>
+    </tr>
+    <tr>
+      <th>finding</th>
+      <td>0</td>
+      <td>0.00%</td>
+    </tr>
+    <tr>
+      <th>sex</th>
+      <td>0</td>
+      <td>0.00%</td>
+    </tr>
+    <tr>
+      <th>local_image_path</th>
+      <td>0</td>
+      <td>0.00%</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>Общая статистика для числовых колонок:</h2>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>summary</th>
+      <th>offset</th>
+      <th>age</th>
+      <th>temperature</th>
+      <th>pO2_saturation</th>
+      <th>leukocyte_count</th>
+      <th>neutrophil_count</th>
+      <th>lymphocyte_count</th>
+      <th>age_numeric</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>count</td>
+      <td>697</td>
+      <td>713</td>
+      <td>78</td>
+      <td>119</td>
+      <td>16</td>
+      <td>28</td>
+      <td>40</td>
+      <td>950</td>
+    </tr>
+    <tr>
+      <td>mean</td>
+      <td>9.083213773314204</td>
+      <td>53.5343618513324</td>
+      <td>38.898717948717945</td>
+      <td>78.47563025210083</td>
+      <td>5.024374999999999</td>
+      <td>5.307142857142857</td>
+      <td>4.638049999999999</td>
+      <td>50.1578947368421</td>
+    </tr>
+    <tr>
+      <td>stddev</td>
+      <td>31.66407673016952</td>
+      <td>16.949006804228343</td>
+      <td>6.494383059383802</td>
+      <td>38.7425727521463</td>
+      <td>2.6603407519839757</td>
+      <td>3.4899558069396144</td>
+      <td>20.550032835397065</td>
+      <td>15.806999682966937</td>
+    </tr>
+    <tr>
+      <td>min</td>
+      <td>-360</td>
+      <td>18</td>
+      <td>36.0</td>
+      <td>20.0</td>
+      <td>0.22</td>
+      <td>0.0</td>
+      <td>0.4</td>
+      <td>18</td>
+    </tr>
+    <tr>
+      <td>max</td>
+      <td>365</td>
+      <td>94</td>
+      <td>95.0</td>
+      <td>340.0</td>
+      <td>11.2</td>
+      <td>12.9</td>
+      <td>131.0</td>
+      <td>94</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>Распределение уникальных значений</h2>
+<h3>finding_unified</h3>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>finding_unified</th>
+      <th>count</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>covid-19</td>
+      <td>584</td>
+    </tr>
+    <tr>
+      <td>other pneumonia</td>
+      <td>242</td>
+    </tr>
+    <tr>
+      <td>other finding</td>
+      <td>84</td>
+    </tr>
+    <tr>
+      <td>no finding</td>
+      <td>22</td>
+    </tr>
+    <tr>
+      <td>tuberculosis</td>
+      <td>18</td>
+    </tr>
+  </tbody>
+</table>
+<h3>sex</h3>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>sex</th>
+      <th>count</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>M</td>
+      <td>639</td>
+    </tr>
+    <tr>
+      <td>F</td>
+      <td>311</td>
+    </tr>
+  </tbody>
+</table>
+<h3>view</h3>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>view</th>
+      <th>count</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>PA</td>
+      <td>344</td>
+    </tr>
+    <tr>
+      <td>AP Supine</td>
+      <td>234</td>
+    </tr>
+    <tr>
+      <td>AP</td>
+      <td>203</td>
+    </tr>
+    <tr>
+      <td>L</td>
+      <td>84</td>
+    </tr>
+    <tr>
+      <td>Axial</td>
+      <td>68</td>
+    </tr>
+    <tr>
+      <td>Coronal</td>
+      <td>16</td>
+    </tr>
+    <tr>
+      <td>AP Erect</td>
+      <td>1</td>
+    </tr>
+  </tbody>
+</table>
+<h3>modality</h3>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>modality</th>
+      <th>count</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>X-ray</td>
+      <td>866</td>
+    </tr>
+    <tr>
+      <td>CT</td>
+      <td>84</td>
+    </tr>
+  </tbody>
+</table>
+<h3>location (топ-20 после очистки)</h3>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>location</th>
+      <th>count</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Hannover Medical School, Hannover, Germany</td>
+      <td>164</td>
+    </tr>
+    <tr>
+      <td>Italy</td>
+      <td>81</td>
+    </tr>
+    <tr>
+      <td>Melbourne, Australia</td>
+      <td>57</td>
+    </tr>
+    <tr>
+      <td>None</td>
+      <td>56</td>
+    </tr>
+    <tr>
+      <td>United Kingdom</td>
+      <td>29</td>
+    </tr>
+    <tr>
+      <td>Spain</td>
+      <td>24</td>
+    </tr>
+    <tr>
+      <td>Milan, Italy</td>
+      <td>22</td>
+    </tr>
+    <tr>
+      <td>Humanitas Clinical and Research Hospital, Rozzano, Milan, Italy</td>
+      <td>20</td>
+    </tr>
+    <tr>
+      <td>Valencia, Spain</td>
+      <td>15</td>
+    </tr>
+    <tr>
+      <td>Edinburgh, United Kingdom</td>
+      <td>15</td>
+    </tr>
+    <tr>
+      <td>Hong Kong</td>
+      <td>14</td>
+    </tr>
+    <tr>
+      <td>South Korea</td>
+      <td>13</td>
+    </tr>
+    <tr>
+      <td>Alexandria, Egypt</td>
+      <td>11</td>
+    </tr>
+    <tr>
+      <td>The First Affiliated Hospital of Anhui Medical University, Hefei, Anhui, China</td>
+      <td>11</td>
+    </tr>
+    <tr>
+      <td>Mount Sinai Hospital, Toronto, Ontario, Canada</td>
+      <td>11</td>
+    </tr>
+    <tr>
+      <td>Australia</td>
+      <td>11</td>
+    </tr>
+    <tr>
+      <td>Wenzhou, China</td>
+      <td>10</td>
+    </tr>
+    <tr>
+      <td>Brescia, Italy</td>
+      <td>10</td>
+    </tr>
+    <tr>
+      <td>Tehran, Iran</td>
+      <td>9</td>
+    </tr>
+    <tr>
+      <td>Nottingham, United Kingdom</td>
+      <td>9</td>
+    </tr>
+  </tbody>
+</table>
+<h3>age_group</h3>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>age_group</th>
+      <th>count</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>adult</td>
+      <td>731</td>
+    </tr>
+    <tr>
+      <td>senior</td>
+      <td>219</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>Визуализации</h2>
+<img src="diag_pie.png" alt="Распределение диагнозов"/>
+<img src="age_groups_bar.png" alt="Возрастные группы"/>
+<img src="diag_view_heatmap.png" alt="Диагноз × view heatmap"/>
+<img src='top5_locations_covid.png' alt='ТОП-5 локаций по количеству случаев COVID-19'/>
+<img src='time_trends.png' alt='Временные тренды'/>
+
+<h2>Замечания по качеству данных</h2>
+<ul>
+  <li>Высокая доля пропусков в клинических полях; использовать с осторожностью.</li>
+  <li>Единицы измерения некоторых показателей несогласованы.</li>
+  <li>Поле location очищено: строковые 'NULL' и пустые строки заменены на отсутствующие значения (NULL).</li>
+</ul>
+
+<div class="note">Файлы изображений сохранены рядом с отчётом в папке presentation_images.</div>
+</body></html>

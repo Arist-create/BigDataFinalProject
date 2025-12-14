@@ -1,0 +1,14 @@
+services:
+  jupyter:
+    image: jupyter/pyspark-notebook:latest
+    container_name: xray-jupyter
+    ports:
+      - "8888:8888"
+      - "4040:4040"
+    environment:
+      JUPYTER_TOKEN: "spark2024"
+    volumes:
+      - .:/home/jovyan/work
+    command: >
+      start-notebook.py
+      --ServerApp.root_dir=/home/jovyan/work

@@ -1,0 +1,69 @@
+# Python: окружения и кеш
+venv/
+.venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.python-version
+
+# Jupyter
+.ipynb_checkpoints/
+.jupyter/
+
+# Тесты/линтеры
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Spark/Hadoop служебные
+spark-warehouse/
+metastore_db/
+derby.log
+.sparkStaging/
+*/_temporary/
+*/_SUCCESS
+*checkpoint*/
+
+# Данные: полностью игнорируем (включая CSV)
+data/**
+covid_dataset/**
+
+# Презентационные таблицы: игнорируем всё, КРОМЕ CSV
+presentation_tables/**
+!presentation_tables/
+!presentation_tables/*.csv
+!presentation_tables/**/*.csv
+
+# Изображения презентации — остаются трекаемыми
+# (если нужно — добавьте игнор: presentation_images/**)
+
+# Логи/артефакты
+*.log
+*.crc
+tree-L2.txt
+
+# Архивы
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+
+# Docker/секреты
+.env
+.env.*
+docker-compose.override.yml
+
+# IDE/OS
+.idea/
+.vscode/
+*.code-workspace
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
